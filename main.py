@@ -23,7 +23,11 @@ def main() -> int:
         print(f"asset.png not found next to main.py ({src})", file=sys.stderr)
         return 1
 
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError as exc:
+        print(f"cannot create output directory {out_dir}: {exc}", file=sys.stderr)
+        return 1
     shutil.copyfile(src, dst)
     # Verify the copy: the entry must be byte-for-byte identical.
     with open(src, "rb") as f:
