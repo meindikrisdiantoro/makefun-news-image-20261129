@@ -25,6 +25,14 @@ def main() -> int:
 
     os.makedirs(out_dir, exist_ok=True)
     shutil.copyfile(src, dst)
+    # Verify the copy: the entry must be byte-for-byte identical.
+    with open(src, "rb") as f:
+        expected = f.read()
+    with open(dst, "rb") as f:
+        actual = f.read()
+    if actual != expected:
+        print("entry.png differs from asset.png after copy", file=sys.stderr)
+        return 1
     print(f"Wrote {dst} ({os.path.getsize(dst)} bytes)")
     return 0
 
